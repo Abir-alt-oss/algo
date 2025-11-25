@@ -1,0 +1,31 @@
+ALGORITHM algorithm_name
+// Sentence Analyzer
+// Reads a sentence character by character until '.' is reached.
+// Counts:
+//  - total characters
+//  - number of words
+//  - number of vowel// 
+// --- Counters ---
+VAR
+length := 0
+words := 1       starts at 1 assuming no leading/trailing spaces
+vowels := 0
+
+begin
+
+for ch in sentence:
+    if ch == '.':
+        break   # stop reading at period
+
+    length += 1
+
+    if ch == ' ':
+        words += 1
+
+    if ch.lower() in "aeiou":
+        vowels += 1
+
+        end
+
+
+
