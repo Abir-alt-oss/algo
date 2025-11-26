@@ -1,17 +1,22 @@
 // Sentence Analyzer
 
-This project reads a sentence "character by character" (ending with a period `.`)
-and computes:
+This project analyzes a sentence that ends with a period (`.`) and determines:
 
-- The "length" of the sentence
+- The "length" of the sentence (number of characters)
 - The "number of words" (words separated by a single space)
 - The "number of vowels"
 
-// ✔ How It Works
+The sentence is processed "character by character**, and the algorithm uses **three different loops":
 
-The algorithm reads each character until it reaches the final period.
-For each character:
+1. A "FOR loop" to counts the length
+2. A "WHILE loop" to"counts the vowels
+3. A "REPEAT loop" to counts the words
 
-- Increase `length`
-- Increase `words` when a space is found
-- Increase `vowels` when the character is a vowel
+---
+
+// Counter // Purpose //
+//`length` //Counts all characters in the sentence
+// `vowel` // Counts all vowels
+// `word` // Counts all words (single-space separation)
+
+---

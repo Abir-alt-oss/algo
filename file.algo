@@ -1,31 +1,48 @@
-ALGORITHM algorithm_name
-// Sentence Analyzer
-// Reads a sentence character by character until '.' is reached.
-// Counts:
-//  - total characters
-//  - number of words
-//  - number of vowel// 
-// --- Counters ---
+// length is the number of characters
+// vowel is The number of vowels in the sentence
+// word is The number of words in the senten
+ALGORITHM Sentence_Analysis
 VAR
-length := 0
-words := 1       starts at 1 assuming no leading/trailing spaces
-vowels := 0
+    length, vowel, word : INTEGER;
+    i : INTEGER;
+    ch : CHAR;
+    sentence : STRING;
 
-begin
+BEGIN
+    length := 0;
+    vowel := 0;
+    word := 1;      // because each space means one new word
+     IF sentence[i] = ' ' THEN
+            word := word + 1;
 
-for ch in sentence:
-    if ch == '.':
-        break   # stop reading at period
+        i := i + 1;
+    UNTIL i > length(sentence);
+    READ(sentence);
+    FOR i := 1 TO length(sentence) DO
+    BEGIN
+        length := length + 1;
+    END;
 
-    length += 1
+    while i =< length(sentence) DO
+    BEGIN
+        ch := sentence[i];
 
-    if ch == ' ':
-        words += 1
+        IF {ch = 'a','e', 'i','o','u'
+           'A','E', ,'I','O','U'}THEN
+            vowel := vowel + 1;
+    END;
 
-    if ch.lower() in "aeiou":
-        vowels += 1
+    REPEAT
+         IF sentence[i] = ' ' THEN
+            word := word + 1;
 
-        end
+        i := i + 1;
+    UNTIL i > length(sentence);
+    END;
 
+    WRITE('Length = ', length);
+    WRITE('Words = ', word);
+    WRITE('Vowels = ', vowel);
+END
 
 
